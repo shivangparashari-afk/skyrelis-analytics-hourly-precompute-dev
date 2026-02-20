@@ -1,0 +1,48 @@
+{
+  "name": "skyrelis-hourly-compute",
+  "version": "1.0.0",
+  "description": "Hourly rollup system for OpenSearch LLM/AI agent observability logs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "build:lambda": "./scripts/build-lambda.sh",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "rollup": "ts-node src/cli.ts rollup",
+    "rollup:hour": "ts-node src/cli.ts rollup --hour",
+    "backfill": "ts-node src/cli.ts backfill",
+    "test": "jest",
+    "lint": "eslint src/**/*.ts",
+    "clean": "rm -rf dist lambda-package"
+  },
+  "keywords": [
+    "opensearch",
+    "rollup",
+    "analytics",
+    "llm",
+    "observability"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/credential-provider-node": "^3.972.9",
+    "@opensearch-project/opensearch": "^2.5.0",
+    "aws-sdk": "^2.1500.0",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.160",
+    "@types/node": "^20.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.55.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
